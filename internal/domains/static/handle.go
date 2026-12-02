@@ -33,7 +33,7 @@ func (s *Service) Handle(w http.ResponseWriter, r *http.Request) {
 
 	// Set Etag if etag available
 	if ok && fileInfo.Etag != "" {
-		w.Header().Set("Etag", fmt.Sprintf(`"%s"`, fileInfo.Etag))
+		w.Header().Set("Etag", fmt.Sprintf("%q", fileInfo.Etag))
 	}
 
 	// Return 304 not modified if etag match
