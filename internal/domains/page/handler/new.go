@@ -43,13 +43,13 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to parse the form",
 				"error", err,
 			)
-			data.Form.Error = "Could not parse the form"
+			data.Error = "Could not parse the form"
 			s.tmpl.RenderHTML(w, r, pageForm, data)
 			return
 		}
 
 		// Get the title and the content from the form
-		data.Form.Content.Value = r.FormValue("content")
+		data.Content.Value = r.FormValue("content")
 		data.Form.Title.Value = r.FormValue("title")
 
 		// Create the slug from the title
@@ -60,7 +60,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 			r.Context(),
 			pageSlug,
 			data.Form.Title.Value,
-			data.Form.Content.Value,
+			data.Content.Value,
 		)
 
 		if err != nil || rowsAffected == 0 {
@@ -68,7 +68,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to insert the page in DB",
 				"error", err,
 			)
-			data.Form.Error = "Could not create this page. Try changing the title."
+			data.Error = "Could not create this page. Try changing the title."
 			s.tmpl.RenderHTML(w, r, pageForm, data)
 			return
 		}

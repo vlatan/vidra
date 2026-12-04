@@ -73,13 +73,13 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to parse the form",
 				"error", err,
 			)
-			data.Form.Error = "Could not parse the form"
+			data.Error = "Could not parse the form"
 			s.tmpl.RenderHTML(w, r, pageForm, data)
 			return
 		}
 
 		// Get the title and the content from the form
-		data.Form.Content.Value = r.FormValue("content")
+		data.Content.Value = r.FormValue("content")
 		data.Form.Title.Value = r.FormValue("title")
 
 		// Update the page
@@ -87,7 +87,7 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 			r.Context(),
 			slug,
 			data.Form.Title.Value,
-			data.Form.Content.Value,
+			data.Content.Value,
 		)
 
 		if err != nil || rowsAffected == 0 {
@@ -95,7 +95,7 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to update the page in DB",
 				"error", err,
 			)
-			data.Form.Error = "Could not update the page"
+			data.Error = "Could not update the page"
 			s.tmpl.RenderHTML(w, r, pageForm, data)
 			return
 		}
@@ -107,7 +107,7 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to delete the cache on page",
 				"error", err,
 			)
-			data.Form.Error = "Could not delete the cache on page"
+			data.Error = "Could not delete the cache on page"
 			s.tmpl.RenderHTML(w, r, pageForm, data)
 			return
 		}

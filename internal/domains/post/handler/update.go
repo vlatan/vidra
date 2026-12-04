@@ -91,7 +91,7 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 	}
 
 	for _, director := range data.CurrentPost.Directors {
-		data.Form.Directors = append(data.Form.Directors,
+		data.Directors = append(data.Directors,
 			&tmpl.Group{
 				Label:       "Director",
 				Placeholder: "Director's name...",
@@ -101,8 +101,8 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Add one empty director input if none
-	if len(data.Form.Directors) == 0 {
-		data.Form.Directors = append(data.Form.Directors,
+	if len(data.Directors) == 0 {
+		data.Directors = append(data.Directors,
 			&tmpl.Group{
 				Label:       "Director",
 				Placeholder: "Director's name...",
@@ -124,21 +124,21 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to parse the form",
 				"error", err,
 			)
-			data.Form.Error = "Could not parse the form"
+			data.Error = "Could not parse the form"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
 
 		// Get and assing back the values from the parsed form
 		data.Form.Title.Value = r.FormValue("title")
-		data.Form.Category.Value = r.FormValue("category")
-		data.Form.Content.Value = r.FormValue("content")
-		data.Form.ReleaseYear.Value = r.FormValue("released")
+		data.Category.Value = r.FormValue("category")
+		data.Content.Value = r.FormValue("content")
+		data.ReleaseYear.Value = r.FormValue("released")
 
 		directors := r.Form["directors"]
-		data.Form.Directors = nil
+		data.Directors = nil
 		for _, director := range directors {
-			data.Form.Directors = append(data.Form.Directors,
+			data.Directors = append(data.Directors,
 				&tmpl.Group{
 					Label:       "Director",
 					Placeholder: "Director's name...",
@@ -148,8 +148,8 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// Add one empty director input if none
-		if len(data.Form.Directors) == 0 {
-			data.Form.Directors = append(data.Form.Directors,
+		if len(data.Directors) == 0 {
+			data.Directors = append(data.Directors,
 				&tmpl.Group{
 					Label:       "Director",
 					Placeholder: "Director's name...",
@@ -158,13 +158,13 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// Convert the release year to valid int16 year
-		releaseYear, err := stringx.ParseYear(data.Form.ReleaseYear.Value)
+		releaseYear, err := stringx.ParseYear(data.ReleaseYear.Value)
 		if err != nil {
 			slog.WarnContext(
 				r.Context(), "failed to parse release year",
 				"error", err,
 			)
-			data.Form.Error = "Could not parse the release year"
+			data.Error = "Could not parse the release year"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -176,7 +176,7 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to normalize directors",
 				"error", err,
 			)
-			data.Form.Error = "Could not parse the directors"
+			data.Error = "Could not parse the directors"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -186,8 +186,8 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 			data.Form.Title.Value,
 			normalize.VideoTitleCutoffs,
 		)
-		data.CurrentPost.CategoryName = data.Form.Category.Value
-		data.CurrentPost.Summary = normalize.Description(data.Form.Content.Value)
+		data.CurrentPost.CategoryName = data.Category.Value
+		data.CurrentPost.Summary = normalize.Description(data.Content.Value)
 		data.CurrentPost.Directors = directors
 		data.CurrentPost.ReleaseYear = releaseYear
 
@@ -199,7 +199,7 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to update the post in DB",
 				"error", err,
 			)
-			data.Form.Error = "Could not update the post in DB"
+			data.Error = "Could not update the post in DB"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -211,7 +211,7 @@ func (s *Service) Update(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to delete the cache on post",
 				"error", err,
 			)
-			data.Form.Error = "Could not delete the cache on post"
+			data.Error = "Could not delete the cache on post"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}

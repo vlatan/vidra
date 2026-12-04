@@ -67,17 +67,19 @@ func (s *Service) Search(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Get template data
+	// Get the base data
 	base := s.tmpl.Base(w, r)
 	base.SearchQuery = searchQuery
+
+	// Add time took
+	posts.TimeTook = fmt.Sprintf("%.2f", end.Seconds())
+
+	// Get template data
 	data := tmplData{
 		Base:  base,
 		Posts: posts,
 		Title: "Search",
 	}
-
-	// Add time took last
-	data.Posts.TimeTook = fmt.Sprintf("%.2f", end.Seconds())
 
 	s.tmpl.RenderHTML(w, r, "search.html", data)
 }

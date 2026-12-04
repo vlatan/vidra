@@ -43,14 +43,14 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to parse the form",
 				"error", err,
 			)
-			data.Form.Error = "Could not parse the form"
+			data.Error = "Could not parse the form"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
 
 		// Get the URL from the form
 		url := r.FormValue("content")
-		data.Form.Content.Value = url
+		data.Content.Value = url
 
 		// Exctract the ID from the URL
 		videoID, err := extractYouTubeID(url)
@@ -59,7 +59,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to extract the video ID",
 				"error", err,
 			)
-			data.Form.Error = "Could not extract the video ID"
+			data.Error = "Could not extract the video ID"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -67,7 +67,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 		// Validate the YT ID
 		if validVideoID.FindStringSubmatch(videoID) == nil {
 			slog.WarnContext(r.Context(), "invalid video id")
-			data.Form.Error = "Could not validate the video ID"
+			data.Error = "Could not validate the video ID"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -75,7 +75,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 		// Check if the video is already posted
 		if err = s.post.Exists(r.Context(), videoID); err == nil {
 			slog.WarnContext(r.Context(), "video already posted")
-			data.Form.Error = "Video already posted"
+			data.Error = "Video already posted"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -96,7 +96,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed get video data from YouTube",
 				"error", err,
 			)
-			data.Form.Error = "Unable to fetch the video from YouTube"
+			data.Error = "Unable to fetch the video from YouTube"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -108,7 +108,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to parse the video duration",
 				"error", err,
 			)
-			data.Form.Error = "Unable to parse the video duration"
+			data.Error = "Unable to parse the video duration"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -119,7 +119,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to validate the video data",
 				"error", err,
 			)
-			data.Form.Error = stringx.Capitalize(err.Error())
+			data.Error = stringx.Capitalize(err.Error())
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}
@@ -136,7 +136,7 @@ func (s *Service) New(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to insert the post in DB",
 				"error", err,
 			)
-			data.Form.Error = "Could not insert the video in DB"
+			data.Error = "Could not insert the video in DB"
 			s.tmpl.RenderHTML(w, r, postForm, data)
 			return
 		}

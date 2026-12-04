@@ -89,14 +89,14 @@ func (s *Service) NewSource(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to parse the form",
 				"error", err,
 			)
-			data.Form.Error = "Could not parse the form"
+			data.Error = "Could not parse the form"
 			s.tmpl.RenderHTML(w, r, sourceForm, data)
 			return
 		}
 
 		// Get the URL from the form
 		url := r.FormValue("content")
-		data.Form.Content.Value = url
+		data.Content.Value = url
 
 		// Exctract the ID from the URL
 		playlistID, err := extractPlaylistID(url)
@@ -105,7 +105,7 @@ func (s *Service) NewSource(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed extract playlist ID",
 				"error", err,
 			)
-			data.Form.Error = "Could not extract the playlist ID"
+			data.Error = "Could not extract the playlist ID"
 			s.tmpl.RenderHTML(w, r, sourceForm, data)
 			return
 		}
@@ -113,7 +113,7 @@ func (s *Service) NewSource(w http.ResponseWriter, r *http.Request) {
 		// Check if the playlist is already posted
 		if s.taxonomy.SourceExists(r.Context(), playlistID) {
 			slog.WarnContext(r.Context(), "playlist already posted")
-			data.Form.Error = "Playlist already posted"
+			data.Error = "Playlist already posted"
 			s.tmpl.RenderHTML(w, r, sourceForm, data)
 			return
 		}
@@ -133,7 +133,7 @@ func (s *Service) NewSource(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to get source metadata from YouTube",
 				"error", err,
 			)
-			data.Form.Error = "Unable to fetch the playlist from YouTube"
+			data.Error = "Unable to fetch the playlist from YouTube"
 			s.tmpl.RenderHTML(w, r, sourceForm, data)
 			return
 		}
@@ -154,7 +154,7 @@ func (s *Service) NewSource(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to get channel metadata from YouTube",
 				"error", err,
 			)
-			data.Form.Error = "Unable to fetch channel info from YouTube"
+			data.Error = "Unable to fetch channel info from YouTube"
 			s.tmpl.RenderHTML(w, r, sourceForm, data)
 			return
 		}
@@ -170,7 +170,7 @@ func (s *Service) NewSource(w http.ResponseWriter, r *http.Request) {
 				r.Context(), "failed to insert source in DB",
 				"error", err,
 			)
-			data.Form.Error = "Could not create source"
+			data.Error = "Could not create source"
 			s.tmpl.RenderHTML(w, r, sourceForm, data)
 			return
 		}

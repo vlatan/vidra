@@ -49,7 +49,7 @@ func (s *Service) PlaylistItems(
 	}
 
 	if len(result) == 0 {
-		return nil, errors.New("got zero source items from YouTube.")
+		return nil, errors.New("got zero source items from YouTube")
 	}
 
 	return result, nil
