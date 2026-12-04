@@ -22,7 +22,7 @@ RUN go mod download
 # Build the binary
 ARG VERSION=dev
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
-    -ldflags "-s -w -X github.com/vlatan/video-store/internal/build.version=${VERSION}" \
+    -ldflags "-s -w -X github.com/vlatan/vidra/internal/build.version=${VERSION}" \
     -o binary ./cmd/${TARGET}
 
 
