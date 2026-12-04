@@ -3,7 +3,7 @@ package avatar
 import (
 	"bytes"
 	"context"
-	"crypto/md5" // #nosec G501
+	"crypto/sha256"
 	"fmt"
 	"image"
 	"image/jpeg"
@@ -28,9 +28,8 @@ func (s *Service) refresh(ctx context.Context, publicId, uri string) (string, er
 		return "", fmt.Errorf("failed to download avatar; %w", err)
 	}
 
-	// Hash the source image.
-	// We are not doing anything important here, md5  is fine.
-	sourceHash := fmt.Sprintf("%x", md5.Sum(data)) // #nosec G401
+	// Hash the source image
+	sourceHash := fmt.Sprintf("%x", sha256.Sum256(data))
 
 	// Get R2 object head
 	head, err := s.r2.HeadObject(

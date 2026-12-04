@@ -3,7 +3,7 @@ package static
 import (
 	"bytes"
 	"compress/gzip"
-	"crypto/md5" // #nosec G501
+	"crypto/sha256"
 
 	"fmt"
 	"io/fs"
@@ -73,8 +73,8 @@ func loadStaticFiles(m *minify.M, dir string) (staticFiles, error) {
 			mediaType = "application/manifest+json"
 		}
 
-		// Create Etag as a hexadecimal md5 hash of the file content
-		etag := fmt.Sprintf("%x", md5.Sum(b)) // #nosec G401
+		// Create Etag as a sha256 hash of the file content
+		etag := fmt.Sprintf("%x", sha256.Sum256(b))
 
 		// Ensure the name starts with "/"
 		name := path
