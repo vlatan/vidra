@@ -1,6 +1,7 @@
-# Video Store
+Vidra
+=====
 
-[https://factualdocs.com](https://factualdocs.com)
+Live: [https://factualdocs.com](https://factualdocs.com)
 
 This web app is made using Golang, HTML, CSS, JavaScript, PostgreSQL and Redis. It is basically a video library that automatically fetches and posts videos from predetermined sources (YouTube playlists) therefore it heavily utilizes the [YouTube API](https://developers.google.com/youtube/v3/docs).
 
