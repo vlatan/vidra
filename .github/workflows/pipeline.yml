@@ -1,17 +1,11 @@
 name: CI/CD
 
 on:
-    push: &code_changes
+    push:
         branches: [main]
-        paths:
-            - ".github/**"
-            - "cmd/**"
-            - "internal/**"
-            - "web/**"
-            - "Dockerfile"
-            - "go.mod"
-            - "go.sum"
-    pull_request: *code_changes
+        tags: ["v*"]
+    pull_request:
+        branches: [main]
 
 env:
     REGISTRY: ghcr.io
