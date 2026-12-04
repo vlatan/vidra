@@ -56,7 +56,9 @@ func TestUnlock(t *testing.T) {
 				)
 			}
 
-			tt.lock.Unlock(baseCtx)
+			if err := tt.lock.Unlock(baseCtx); err != nil {
+				t.Errorf("unlock error: %v", err)
+			}
 		})
 	}
 }
@@ -96,14 +98,20 @@ func TestLock(t *testing.T) {
 				t.Errorf("got error = %v, want error = %t", err, tt.wantErr)
 			}
 
-			t.Cleanup(func() { tt.lock1.Unlock(baseCtx) })
+			t.Cleanup(func() {
+				if err := tt.lock1.Unlock(baseCtx); err != nil {
+					t.Errorf("unlock error: %v", err)
+				}
+			})
 
 			err = tt.lock2.Lock(tt.ctx)
 			if (err != nil) != tt.wantErr {
 				t.Errorf("got error = %v, want error = %t", err, tt.wantErr)
 			}
 
-			tt.lock2.Unlock(baseCtx)
+			if err := tt.lock2.Unlock(baseCtx); err != nil {
+				t.Errorf("unlock error: %v", err)
+			}
 		})
 	}
 }
@@ -115,7 +123,11 @@ func TestTryLock(t *testing.T) {
 	if err := existingLock.Lock(baseCtx); err != nil {
 		t.Fatalf("failed to create Redis lock; %v", err)
 	}
-	t.Cleanup(func() { existingLock.Unlock(baseCtx) })
+	t.Cleanup(func() {
+		if err := existingLock.Unlock(baseCtx); err != nil {
+			t.Errorf("unlock error: %v", err)
+		}
+	})
 
 	tests := []struct {
 		name             string
@@ -157,7 +169,9 @@ func TestTryLock(t *testing.T) {
 				)
 			}
 
-			tt.lock.Unlock(baseCtx)
+			if err := tt.lock.Unlock(baseCtx); err != nil {
+				t.Errorf("unlock error: %v", err)
+			}
 		})
 	}
 }
@@ -171,7 +185,11 @@ func TestCheckLock(t *testing.T) {
 		t.Fatalf("failed to create Redis lock; %v", err)
 	}
 
-	t.Cleanup(func() { existingLock.Unlock(baseCtx) })
+	t.Cleanup(func() {
+		if err := existingLock.Unlock(baseCtx); err != nil {
+			t.Errorf("unlock error: %v", err)
+		}
+	})
 
 	tests := []struct {
 		name    string
@@ -211,7 +229,9 @@ func TestCheckLock(t *testing.T) {
 				)
 			}
 
-			tt.lock.Unlock(baseCtx)
+			if err := tt.lock.Unlock(baseCtx); err != nil {
+				t.Errorf("unlock error: %v", err)
+			}
 		})
 	}
 }

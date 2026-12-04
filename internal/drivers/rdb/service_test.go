@@ -80,7 +80,11 @@ func runTests(m *testing.M) int {
 		return 1
 	}
 
-	defer func() { testRdb.Client.Close() }()
+	defer func() {
+		if err := testRdb.Client.Close(); err != nil {
+			log.Printf("failed to close the Redis client; %v", err)
+		}
+	}()
 
 	// Run all the tests in the package
 	return m.Run()
@@ -117,7 +121,11 @@ func TestNew(t *testing.T) {
 				return
 			}
 
-			t.Cleanup(func() { rdb.Client.Close() })
+			t.Cleanup(func() {
+				if err := rdb.Client.Close(); err != nil {
+					log.Printf("failed to close the Redis client; %v", err)
+				}
+			})
 
 			// Set timeout context for the ping
 			pingCtx, cancel := context.WithTimeout(baseCtx, 10*time.Second)
