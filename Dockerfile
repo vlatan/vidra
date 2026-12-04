@@ -20,7 +20,10 @@ COPY cmd ./cmd
 RUN go mod download
 
 # Build the binary
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o binary ./cmd/${TARGET}
+ARG VERSION=dev
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
+    -ldflags "-s -w -X github.com/vlatan/video-store/internal/build.version=${VERSION}" \
+    -o binary ./cmd/${TARGET}
 
 
 # Use small image for the final stage
