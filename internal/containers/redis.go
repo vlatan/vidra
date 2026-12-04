@@ -7,7 +7,7 @@ import (
 	"log/slog"
 
 	tcredis "github.com/testcontainers/testcontainers-go/modules/redis"
-	"github.com/vlatan/video-store/internal/config"
+	"github.com/vlatan/vidra/internal/config"
 )
 
 type redisContainer struct {

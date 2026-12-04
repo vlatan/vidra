@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // Get a limited number of posts with cursor

@@ -8,9 +8,9 @@ import (
 	"html/template"
 	"strings"
 
-	"github.com/vlatan/video-store/internal/utils/sqlnull"
-	"github.com/vlatan/video-store/internal/utils/stringx"
-	"github.com/vlatan/video-store/internal/utils/ythumb"
+	"github.com/vlatan/vidra/internal/utils/sqlnull"
+	"github.com/vlatan/vidra/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/utils/ythumb"
 	"google.golang.org/api/youtube/v3"
 )
 

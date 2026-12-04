@@ -8,7 +8,7 @@ import (
 	"slices"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/vlatan/video-store/internal/ctxd"
+	"github.com/vlatan/vidra/internal/ctxd"
 )
 
 // PostActionAPI performs POST action on a video

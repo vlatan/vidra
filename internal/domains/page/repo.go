@@ -7,9 +7,9 @@ import (
 	"html/template"
 
 	"github.com/microcosm-cc/bluemonday"
-	"github.com/vlatan/video-store/internal/drivers/database"
-	"github.com/vlatan/video-store/internal/utils/sqlnull"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/drivers/database"
+	"github.com/vlatan/vidra/internal/utils/sqlnull"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 type Repository struct {

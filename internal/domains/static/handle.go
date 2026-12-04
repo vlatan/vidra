@@ -10,8 +10,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vlatan/video-store/internal/utils/pathx"
-	"github.com/vlatan/video-store/web"
+	"github.com/vlatan/vidra/internal/utils/pathx"
+	"github.com/vlatan/vidra/web"
 )
 
 // Handle handles static files

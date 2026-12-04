@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"github.com/tdewolff/minify/v2"
-	"github.com/vlatan/video-store/web"
+	"github.com/vlatan/vidra/web"
 )
 
 // These are files/dirs within the embedded filesystem 'web'

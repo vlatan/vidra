@@ -5,8 +5,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/drivers/rdb"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/drivers/rdb"
 
 	"google.golang.org/genai"
 )

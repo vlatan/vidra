@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/utils/redirect"
+	"github.com/vlatan/vidra/internal/utils/redirect"
 )
 
 // Logout logs out user, delete sessions.

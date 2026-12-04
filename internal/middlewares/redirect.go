@@ -3,7 +3,7 @@ package middlewares
 import (
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/utils/pathx"
+	"github.com/vlatan/vidra/internal/utils/pathx"
 )
 
 // CanonicalRedirect cleans non-canonical URI and redirects to the clean cannonical version

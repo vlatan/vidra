@@ -9,10 +9,10 @@ import (
 	"time"
 
 	"github.com/redis/go-redis/v9"
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/drivers/rdb"
-	"github.com/vlatan/video-store/internal/integrations/cloudflare"
-	"github.com/vlatan/video-store/internal/utils/ctxv"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/drivers/rdb"
+	"github.com/vlatan/vidra/internal/integrations/cloudflare"
+	"github.com/vlatan/vidra/internal/utils/ctxv"
 )
 
 type Service struct {

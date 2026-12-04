@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vlatan/video-store/internal/domains/post"
-	"github.com/vlatan/video-store/internal/integrations/gemini"
-	"github.com/vlatan/video-store/internal/utils/ctxv"
-	"github.com/vlatan/video-store/internal/utils/sleep"
+	"github.com/vlatan/vidra/internal/domains/post"
+	"github.com/vlatan/vidra/internal/integrations/gemini"
+	"github.com/vlatan/vidra/internal/utils/ctxv"
+	"github.com/vlatan/vidra/internal/utils/sleep"
 )
 
 // getValidVideos gets valid videos from YT for given video ids,

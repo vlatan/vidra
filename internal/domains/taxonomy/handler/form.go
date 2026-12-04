@@ -1,7 +1,7 @@
 package handler
 
 import (
-	"github.com/vlatan/video-store/internal/tmpl"
+	"github.com/vlatan/vidra/internal/tmpl"
 )
 
 const sourceForm = "source_form.html"

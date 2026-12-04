@@ -4,9 +4,9 @@ import (
 	"context"
 	"log"
 
-	"github.com/vlatan/video-store/internal/domains/taxonomy"
-	"github.com/vlatan/video-store/internal/utils/ctxv"
-	"github.com/vlatan/video-store/internal/utils/ythumb"
+	"github.com/vlatan/vidra/internal/domains/taxonomy"
+	"github.com/vlatan/vidra/internal/utils/ctxv"
+	"github.com/vlatan/vidra/internal/utils/ythumb"
 	"google.golang.org/api/youtube/v3"
 )
 

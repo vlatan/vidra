@@ -7,8 +7,8 @@ import (
 	"net/http"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/domains/page"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/domains/page"
 )
 
 // Handle single page

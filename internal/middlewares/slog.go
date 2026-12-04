@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/ctxd"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/ctxd"
 )
 
 // ContextHandler is a wrapper arround a slog handler

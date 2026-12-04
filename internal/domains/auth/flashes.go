@@ -1,7 +1,7 @@
 package auth
 
 import (
-	"github.com/vlatan/video-store/internal/drivers/store"
+	"github.com/vlatan/vidra/internal/drivers/store"
 )
 
 var successLogin = store.FlashMessage{

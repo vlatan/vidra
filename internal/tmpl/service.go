@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/domains/taxonomy"
-	"github.com/vlatan/video-store/internal/drivers/store"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/domains/taxonomy"
+	"github.com/vlatan/vidra/internal/drivers/store"
 
 	"github.com/tdewolff/minify/v2"
 	"github.com/tdewolff/minify/v2/html"

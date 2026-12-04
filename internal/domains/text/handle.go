@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/utils/pathx"
+	"github.com/vlatan/vidra/internal/utils/pathx"
 )
 
 // Handle handles text files such as robots.txt, ads.txt, etc.

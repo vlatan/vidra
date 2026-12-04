@@ -10,7 +10,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/microcosm-cc/bluemonday"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // User likes a post

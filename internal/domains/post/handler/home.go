@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/domains/post"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/domains/post"
 )
 
 // Handle the Home page

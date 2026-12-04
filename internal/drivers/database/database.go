@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/vlatan/video-store/internal/config"
+	"github.com/vlatan/vidra/internal/config"
 )
 
 type Service struct {

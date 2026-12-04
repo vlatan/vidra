@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/vlatan/video-store/internal/domains/sitemap"
+	"github.com/vlatan/vidra/internal/domains/sitemap"
 )
 
 // Get sitemap data from DB and split it in smaller parts.

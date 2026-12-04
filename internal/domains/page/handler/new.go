@@ -6,8 +6,8 @@ import (
 	"net/http"
 
 	slugify "github.com/gosimple/slug"
-	"github.com/vlatan/video-store/internal/tmpl"
-	"github.com/vlatan/video-store/internal/utils/redirect"
+	"github.com/vlatan/vidra/internal/tmpl"
+	"github.com/vlatan/vidra/internal/utils/redirect"
 )
 
 // Create new page

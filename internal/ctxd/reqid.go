@@ -3,7 +3,7 @@ package ctxd
 import (
 	"context"
 
-	"github.com/vlatan/video-store/internal/utils/ctxv"
+	"github.com/vlatan/vidra/internal/utils/ctxv"
 )
 
 type reqID string

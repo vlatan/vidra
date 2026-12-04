@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/microcosm-cc/bluemonday"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // GetPostReviews gets posts reviews

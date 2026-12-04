@@ -5,9 +5,9 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/domains/post"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/domains/post"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // YearPostsHandler handles posts in a certain release year

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vlatan/video-store/internal/config"
+	"github.com/vlatan/vidra/internal/config"
 )
 
 var weirdBots = []string{

@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/ctxd"
+	"github.com/vlatan/vidra/internal/ctxd"
 )
 
 // Handle the user favorites page

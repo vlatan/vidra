@@ -6,8 +6,8 @@ import (
 	"io/fs"
 	"text/template"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/drivers/database"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/drivers/database"
 )
 
 //go:embed sql/*.sql

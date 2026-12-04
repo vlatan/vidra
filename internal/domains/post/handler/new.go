@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vlatan/video-store/internal/domains/post"
-	"github.com/vlatan/video-store/internal/tmpl"
-	"github.com/vlatan/video-store/internal/utils/redirect"
-	"github.com/vlatan/video-store/internal/utils/retry"
-	"github.com/vlatan/video-store/internal/utils/sleep"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/domains/post"
+	"github.com/vlatan/vidra/internal/tmpl"
+	"github.com/vlatan/vidra/internal/utils/redirect"
+	"github.com/vlatan/vidra/internal/utils/retry"
+	"github.com/vlatan/vidra/internal/utils/sleep"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // Handle adding new post via form

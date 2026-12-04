@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/vlatan/video-store/internal/utils/normalize"
-	"github.com/vlatan/video-store/internal/utils/sqlnull"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/utils/normalize"
+	"github.com/vlatan/vidra/internal/utils/sqlnull"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 	"google.golang.org/api/youtube/v3"
 )
 

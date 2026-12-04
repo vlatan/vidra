@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"sort"
 
-	"github.com/vlatan/video-store/internal/domains/sitemap"
+	"github.com/vlatan/vidra/internal/domains/sitemap"
 )
 
 // Handle the sitemap index

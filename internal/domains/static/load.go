@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/tdewolff/minify/v2"
-	"github.com/vlatan/video-store/web"
+	"github.com/vlatan/vidra/web"
 )
 
 type fileInfo struct {

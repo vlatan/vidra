@@ -4,8 +4,8 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/utils/redirect"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/utils/redirect"
 )
 
 // Delete deletes the user account

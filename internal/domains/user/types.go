@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/vlatan/video-store/internal/config"
+	"github.com/vlatan/vidra/internal/config"
 )
 
 // User struct to store the user data

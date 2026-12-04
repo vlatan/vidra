@@ -3,8 +3,8 @@ package ctxd
 import (
 	"context"
 
-	"github.com/vlatan/video-store/internal/domains/user"
-	"github.com/vlatan/video-store/internal/utils/ctxv"
+	"github.com/vlatan/vidra/internal/domains/user"
+	"github.com/vlatan/vidra/internal/utils/ctxv"
 )
 
 // WithUser adds user to context and returns the new context

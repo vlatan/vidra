@@ -7,8 +7,8 @@ import (
 	"net/http"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/vlatan/video-store/internal/tmpl"
-	"github.com/vlatan/video-store/internal/utils/redirect"
+	"github.com/vlatan/vidra/internal/tmpl"
+	"github.com/vlatan/vidra/internal/utils/redirect"
 )
 
 // Update page

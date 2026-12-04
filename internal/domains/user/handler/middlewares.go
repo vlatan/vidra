@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/domains/user"
-	"github.com/vlatan/video-store/internal/utils/pathx"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/domains/user"
+	"github.com/vlatan/vidra/internal/utils/pathx"
 )
 
 // IsAuth checks if the user is authenticated

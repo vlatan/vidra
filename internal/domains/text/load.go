@@ -1,7 +1,7 @@
 package text
 
 import (
-	"github.com/vlatan/video-store/internal/config"
+	"github.com/vlatan/vidra/internal/config"
 )
 
 type textFiles map[string][]byte

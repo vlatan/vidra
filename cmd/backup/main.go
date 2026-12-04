@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vlatan/video-store/internal/backup"
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/integrations/cloudflare"
+	"github.com/vlatan/vidra/internal/backup"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/integrations/cloudflare"
 )
 
 func main() {

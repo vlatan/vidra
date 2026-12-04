@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/domains/post"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/domains/post"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // Handle the requests from the searchform

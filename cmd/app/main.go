@@ -3,7 +3,7 @@ package main
 import (
 	"log"
 
-	"github.com/vlatan/video-store/internal/app"
+	"github.com/vlatan/vidra/internal/app"
 )
 
 func main() {

@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/domains/user"
-	"github.com/vlatan/video-store/internal/utils/redirect"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/domains/user"
+	"github.com/vlatan/vidra/internal/utils/redirect"
 	"golang.org/x/oauth2"
 )
 

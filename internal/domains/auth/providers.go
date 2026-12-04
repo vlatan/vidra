@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/domains/user"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/domains/user"
 
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/github"

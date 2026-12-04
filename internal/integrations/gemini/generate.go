@@ -9,9 +9,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/vlatan/video-store/internal/utils/normalize"
-	"github.com/vlatan/video-store/internal/utils/retry"
-	"github.com/vlatan/video-store/internal/utils/sleep"
+	"github.com/vlatan/vidra/internal/utils/normalize"
+	"github.com/vlatan/vidra/internal/utils/retry"
+	"github.com/vlatan/vidra/internal/utils/sleep"
 	"google.golang.org/genai"
 )
 

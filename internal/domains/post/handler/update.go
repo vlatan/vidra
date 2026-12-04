@@ -9,10 +9,10 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/vlatan/video-store/internal/tmpl"
-	"github.com/vlatan/video-store/internal/utils/normalize"
-	"github.com/vlatan/video-store/internal/utils/redirect"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/tmpl"
+	"github.com/vlatan/vidra/internal/utils/normalize"
+	"github.com/vlatan/vidra/internal/utils/redirect"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // UpdatePostHandler handles the post update

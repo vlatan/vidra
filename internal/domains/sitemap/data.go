@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 func (r *Repository) Data(ctx context.Context, args ...any) ([]*Item, error) {

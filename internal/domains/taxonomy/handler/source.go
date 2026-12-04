@@ -6,13 +6,13 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/domains/post"
-	"github.com/vlatan/video-store/internal/domains/taxonomy"
-	"github.com/vlatan/video-store/internal/drivers/store"
-	"github.com/vlatan/video-store/internal/tmpl"
-	"github.com/vlatan/video-store/internal/utils/redirect"
-	"github.com/vlatan/video-store/internal/utils/retry"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/domains/post"
+	"github.com/vlatan/vidra/internal/domains/taxonomy"
+	"github.com/vlatan/vidra/internal/drivers/store"
+	"github.com/vlatan/vidra/internal/tmpl"
+	"github.com/vlatan/vidra/internal/utils/redirect"
+	"github.com/vlatan/vidra/internal/utils/retry"
 )
 
 // Handle all sources page

@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"html/template"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/domains/sitemap"
-	"github.com/vlatan/video-store/internal/drivers/database"
-	"github.com/vlatan/video-store/internal/drivers/rdb"
-	"github.com/vlatan/video-store/internal/tmpl"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/domains/sitemap"
+	"github.com/vlatan/vidra/internal/drivers/database"
+	"github.com/vlatan/vidra/internal/drivers/rdb"
+	"github.com/vlatan/vidra/internal/tmpl"
 )
 
 const (

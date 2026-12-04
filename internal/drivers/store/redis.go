@@ -10,8 +10,8 @@ import (
 	"github.com/gorilla/securecookie"
 	"github.com/gorilla/sessions"
 	"github.com/redis/go-redis/v9"
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/drivers/rdb"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/drivers/rdb"
 )
 
 // redisStore implements sessions.Store (New, Get and Save)

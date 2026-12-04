@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"github.com/joho/godotenv"
-	"github.com/vlatan/video-store/internal/utils/pathx"
+	"github.com/vlatan/vidra/internal/utils/pathx"
 )
 
 var ( // Package global variables

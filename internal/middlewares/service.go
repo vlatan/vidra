@@ -1,8 +1,8 @@
 package middlewares
 
 import (
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/tmpl"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/tmpl"
 )
 
 type Service struct {

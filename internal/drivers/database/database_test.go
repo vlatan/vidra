@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/containers"
-	"github.com/vlatan/video-store/internal/utils/pathx"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/containers"
+	"github.com/vlatan/vidra/internal/utils/pathx"
 )
 
 var ( // Package global variables

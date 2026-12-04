@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/ctxd"
+	"github.com/vlatan/vidra/internal/ctxd"
 )
 
 // LoadRequestId adds request ID in the context

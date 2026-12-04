@@ -1,6 +1,6 @@
 package handler
 
-import "github.com/vlatan/video-store/internal/tmpl"
+import "github.com/vlatan/vidra/internal/tmpl"
 
 const pageForm = "page_form.html"
 

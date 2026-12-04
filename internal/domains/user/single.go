@@ -4,8 +4,8 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/vlatan/video-store/internal/utils/sqlnull"
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/utils/sqlnull"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // GetSingleUser gets single user based on ID

@@ -3,11 +3,11 @@ package auth
 import (
 	"context"
 
-	"github.com/vlatan/video-store/internal/avatar"
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/domains/user"
-	"github.com/vlatan/video-store/internal/drivers/store"
-	"github.com/vlatan/video-store/internal/tmpl"
+	"github.com/vlatan/vidra/internal/avatar"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/domains/user"
+	"github.com/vlatan/vidra/internal/drivers/store"
+	"github.com/vlatan/vidra/internal/tmpl"
 )
 
 type upserter interface {

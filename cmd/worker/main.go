@@ -10,8 +10,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/worker"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/worker"
 )
 
 func main() {

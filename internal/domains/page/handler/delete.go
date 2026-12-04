@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/drivers/store"
+	"github.com/vlatan/vidra/internal/drivers/store"
 )
 
 func (s *Service) Delete(w http.ResponseWriter, r *http.Request) {

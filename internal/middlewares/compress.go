@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/klauspost/compress/gzhttp"
-	"github.com/vlatan/video-store/internal/utils/pathx"
+	"github.com/vlatan/vidra/internal/utils/pathx"
 )
 
 // Compress provides gzip compression to non-static pages

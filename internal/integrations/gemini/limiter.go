@@ -7,7 +7,7 @@ import (
 
 	_ "time/tzdata" // embed the timezone database into the binary
 
-	"github.com/vlatan/video-store/internal/drivers/rdb"
+	"github.com/vlatan/vidra/internal/drivers/rdb"
 )
 
 const (

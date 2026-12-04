@@ -9,8 +9,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/vlatan/video-store/internal/domains/post"
-	"github.com/vlatan/video-store/internal/domains/taxonomy"
+	"github.com/vlatan/vidra/internal/domains/post"
+	"github.com/vlatan/vidra/internal/domains/taxonomy"
 	"google.golang.org/api/youtube/v3"
 )
 

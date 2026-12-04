@@ -7,14 +7,14 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/domains/post"
-	"github.com/vlatan/video-store/internal/domains/taxonomy"
-	"github.com/vlatan/video-store/internal/drivers/database"
-	"github.com/vlatan/video-store/internal/drivers/rdb"
-	"github.com/vlatan/video-store/internal/integrations/gemini"
-	yt "github.com/vlatan/video-store/internal/integrations/youtube"
-	"github.com/vlatan/video-store/internal/utils/retry"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/domains/post"
+	"github.com/vlatan/vidra/internal/domains/taxonomy"
+	"github.com/vlatan/vidra/internal/drivers/database"
+	"github.com/vlatan/vidra/internal/drivers/rdb"
+	"github.com/vlatan/vidra/internal/integrations/gemini"
+	yt "github.com/vlatan/vidra/internal/integrations/youtube"
+	"github.com/vlatan/vidra/internal/utils/retry"
 	"google.golang.org/api/youtube/v3"
 )
 

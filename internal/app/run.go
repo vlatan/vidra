@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/utils/color"
+	"github.com/vlatan/vidra/internal/utils/color"
 )
 
 // Run runs the app by making the HTTP server listen and serve

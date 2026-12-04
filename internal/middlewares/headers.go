@@ -3,8 +3,8 @@ package middlewares
 import (
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/utils/pathx"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/utils/pathx"
 )
 
 // StandardHeaders adds  various headers to the response

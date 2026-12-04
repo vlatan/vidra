@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/vlatan/video-store/internal/utils/ythumb"
+	"github.com/vlatan/vidra/internal/utils/ythumb"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/api/youtube/v3"
 )

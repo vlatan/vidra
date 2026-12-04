@@ -7,7 +7,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/vlatan/video-store/internal/utils/color"
+	"github.com/vlatan/vidra/internal/utils/color"
 )
 
 // Shutdown listens for SIGINT and SIGTERM signals,

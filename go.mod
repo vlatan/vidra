@@ -1,4 +1,4 @@
-module github.com/vlatan/video-store
+module github.com/vlatan/vidra
 
 go 1.27
 

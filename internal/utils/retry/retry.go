@@ -8,7 +8,7 @@ import (
 	"math/rand/v2"
 	"time"
 
-	"github.com/vlatan/video-store/internal/utils/sleep"
+	"github.com/vlatan/vidra/internal/utils/sleep"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc/status"
 )

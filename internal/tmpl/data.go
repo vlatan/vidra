@@ -3,12 +3,12 @@ package tmpl
 import (
 	"net/http"
 
-	"github.com/vlatan/video-store/internal/config"
-	"github.com/vlatan/video-store/internal/ctxd"
-	"github.com/vlatan/video-store/internal/domains/taxonomy"
-	"github.com/vlatan/video-store/internal/domains/user"
-	"github.com/vlatan/video-store/internal/drivers/store"
-	"github.com/vlatan/video-store/internal/utils/pathx"
+	"github.com/vlatan/vidra/internal/config"
+	"github.com/vlatan/vidra/internal/ctxd"
+	"github.com/vlatan/vidra/internal/domains/taxonomy"
+	"github.com/vlatan/vidra/internal/domains/user"
+	"github.com/vlatan/vidra/internal/drivers/store"
+	"github.com/vlatan/vidra/internal/utils/pathx"
 )
 
 type Base struct {

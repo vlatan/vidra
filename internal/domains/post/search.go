@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/vlatan/video-store/internal/utils/stringx"
+	"github.com/vlatan/vidra/internal/utils/stringx"
 )
 
 // Get posts based on a user search query using a cursor
