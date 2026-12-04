@@ -23,25 +23,23 @@ func (s *Service) Part(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Find the last "-"
-	dashIdx := strings.LastIndex(base, "-")
-	if dashIdx == -1 {
+	// Split on the last "-"
+	before, after, ok := strings.CutLast(base, "-")
+	if !ok {
 		slog.WarnContext(r.Context(), "sitemap part has no dash in its name")
 		s.tmpl.HTMLError(w, r, http.StatusNotFound)
 		return
 	}
 
-	// Validate the sitemap part type
-	prefix := base[:dashIdx]
-	if !slices.Contains(sitemapPartTypes, prefix) {
+	// Validate the sitemap part type -> "post", "misc"
+	if !slices.Contains(sitemapPartTypes, before) {
 		slog.WarnContext(r.Context(), "invalid sitemap part type")
 		s.tmpl.HTMLError(w, r, http.StatusNotFound)
 		return
 	}
 
 	// Extract and validate the number -> "19"
-	numStr := base[dashIdx+1:]
-	partNum, err := strconv.Atoi(numStr)
+	partNum, err := strconv.Atoi(after)
 	if err != nil || partNum < 0 || partNum >= sitemapPartsNum {
 		slog.WarnContext(r.Context(), "invalid sitemap part number")
 		s.tmpl.HTMLError(w, r, http.StatusNotFound)
