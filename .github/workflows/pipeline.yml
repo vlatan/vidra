@@ -58,6 +58,37 @@ jobs:
               with:
                   version: v2.15.0
 
+    goreleaser:
+        name: Release
+        needs: [test, lint]
+        runs-on: ubuntu-latest
+        if: startsWith(github.ref, 'refs/tags/v')
+
+        permissions:
+            contents: write
+
+        steps:
+            - name: Checkout source code
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: Fetch all tags
+              run: git fetch --force --tags
+
+            - name: Setup Go
+              uses: actions/setup-go@v7
+              with:
+                  go-version-file: "go.mod"
+                  cache: false
+
+            - name: Run GoReleaser
+              uses: goreleaser/goreleaser-action@v7
+              with:
+                  args: release --clean
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
     docker:
         name: Build/Push Docker Image
         runs-on: ubuntu-latest
