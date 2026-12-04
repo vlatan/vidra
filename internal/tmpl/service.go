@@ -24,7 +24,6 @@ type versioner interface {
 type Service struct {
 	cfg        *config.Config
 	session    *store.Service
-	versioner  versioner
 	templates  templateMap
 	categories taxonomy.Categories
 }
