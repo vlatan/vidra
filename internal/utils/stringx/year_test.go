@@ -19,6 +19,7 @@ func TestParseYear(t *testing.T) {
 		// valid
 		{"typical", "2024", 2024, false},
 		{"min bound", "1900", 1900, false},
+		// #nosec G115 -- year is taken from time.Now().Year() and will never exceed 32,767
 		{"max bound (next year)", strconv.Itoa(maxYear), int16(maxYear), false},
 
 		// out of range
