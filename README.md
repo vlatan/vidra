@@ -30,7 +30,7 @@ Configuration
 
 Requires [Docker](https://docs.docker.com/engine/install/) with the Compose plugin.
 
-Download the source code from the [latest release](https://github.com/vlatan/vidra/releases/latest) ("Source code (zip)") and unzip it.  
+Download the source code from the [latest release](https://github.com/vlatan/vidra/releases/latest) - "Source code (zip)" - and unzip it.  
 Or clone this repo using the latest release tag.
 
 ```bash
