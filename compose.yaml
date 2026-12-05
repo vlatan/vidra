@@ -137,7 +137,7 @@ services:
             # Store compiled binaries/objects natively on the Linux host
             - go_build_cache:/root/.cache/go-build
 
-            # Store downloaded third-party libraries natively on your Linux host
+            # Store downloaded third-party libraries natively on the Linux host
             - go_mod_cache:/go/pkg/mod
 
         healthcheck:
