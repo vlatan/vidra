@@ -1,4 +1,3 @@
-- Update readme.
 - After creating version with the new module name change the docker image tag in prod.
 - Add fail mode in deploy workflow when the image we are about to pull is not used in prod.
 
