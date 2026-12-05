@@ -102,6 +102,21 @@ services:
             - /etc/localtime:/etc/localtime:ro
             - postgres_data:/var/lib/postgresql/data
 
+    migrate:
+        image: migrate/migrate
+        container_name: migrate
+        command: [
+                "-path=/migrations",
+                "-database=postgres://${DB_USERNAME}:${DB_PASSWORD}@${DB_HOST}:\
+                ${DB_PORT}/${DB_DATABASE}?sslmode=disable",
+                "up",
+            ]
+        volumes:
+            - ./migrations:/migrations:ro
+        depends_on:
+            postgres:
+                condition: service_healthy
+
     app:
         image: cosmtrek/air
         container_name: app
@@ -158,6 +173,8 @@ services:
                 condition: service_healthy
             redis:
                 condition: service_healthy
+            migrate:
+                condition: service_completed_successfully
 
     worker:
         container_name: worker
@@ -177,6 +194,8 @@ services:
         depends_on:
             postgres:
                 condition: service_healthy
+            migrate:
+                condition: service_completed_successfully
 
         profiles:
             - worker
@@ -199,6 +218,8 @@ services:
         depends_on:
             postgres:
                 condition: service_healthy
+            migrate:
+                condition: service_completed_successfully
 
         profiles:
             - backup
