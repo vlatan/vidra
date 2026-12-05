@@ -5,7 +5,12 @@ Live: [https://factualdocs.com](https://factualdocs.com)
 
 This web app is made using Golang, HTML, CSS, JavaScript, PostgreSQL and Redis. It is basically a video library that automatically fetches and posts videos from predetermined sources (YouTube playlists) therefore it heavily utilizes the [YouTube API](https://developers.google.com/youtube/v3/docs).
 
-It validates the videos against multiple criteria such as:
+Features
+--------
+
+Once a day a separate worker goes through the playlists (the video sources) stored in the database and checks if there are new videos posted by using the YouTube API and automatically posts the videos if any. The worker uses Gemini API to also write short synopsis and extract basic credits. The app is autonomous in that regard. The admin can also manually post videos and of course add new video sources (playlists).
+
+The worker validates the videos against multiple criteria such as:
 
 - not already posted
 - 30+ minutes in length
@@ -18,8 +23,6 @@ It validates the videos against multiple criteria such as:
 
 Once the video satisfies all of this criteria it is validated and whitelisted to be automatically posted.
 
-Via a background process a function is periodically called which goes through the playlists (video sources) in the database and checks if there are new videos by using the YouTube API and automatically posts the videos if any. The app is autonomous in that regard. The admin can also manually post videos and of course add new video sources (playlists).
-
 Users can login via Google, Github and LinkedIn. The app doesn't store passwords so naturally it makes use of their OAuth 2.0 protocol for authorization..
 
 ## Run the app locally
@@ -30,7 +33,7 @@ The quickest way to mimic locally-trusted HTTPS access is to install a CA (Certi
 
 Install `mkcert` and create and install a local CA in the system root store.
 
-```
+```sh
 sudo apt install libnss3-tools
 go install filippo.io/mkcert@latest
 mkcert -install
