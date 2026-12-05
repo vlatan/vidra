@@ -184,9 +184,6 @@ services:
                 TARGET: worker
 
         env_file: .env
-        environment:
-            - TARGET=worker
-
         volumes:
             - /etc/timezone:/etc/timezone:ro
             - /etc/localtime:/etc/localtime:ro
@@ -208,9 +205,6 @@ services:
                 TARGET: backup
 
         env_file: .env
-        environment:
-            - TARGET=backup
-
         volumes:
             - /etc/timezone:/etc/timezone:ro
             - /etc/localtime:/etc/localtime:ro

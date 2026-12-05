@@ -47,6 +47,10 @@ FROM alpine-base AS worker
 # Final stage - pick the right base
 FROM ${TARGET}
 
+# Bake in the target env var
+ARG TARGET
+ENV TARGET=$TARGET
+
 COPY --from=builder /src/binary /binary
 
 # Run
