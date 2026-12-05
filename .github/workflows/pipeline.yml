@@ -157,6 +157,13 @@ jobs:
                   script: |
                       set -e
 
+                      APP_IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-app
+                      FILE=${{ secrets.COMPOSE_FILE }}
+
+                      # Fail loudly if compose doesn't reference the image(s) we just pushed
+                      docker compose -f $FILE config --images | grep -qE "^${APP_IMAGE}(:|$)" \
+                      || { echo "Compose file does not use $APP_IMAGE"; exit 1; }
+
                       # Pull fresh images
                       for service in app worker backup; do
                         docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${service} &
@@ -164,7 +171,7 @@ jobs:
                       wait
 
                       # Recreate the service
-                      docker compose -f ${{ secrets.COMPOSE_FILE }} \
+                      docker compose -f $FILE \
                       up --detach --remove-orphans \
                       --scale ${{ secrets.SERVICE_NAME }}=${{ secrets.SERVICE_REPLICAS }} \
                       ${{ secrets.SERVICE_NAME }}
