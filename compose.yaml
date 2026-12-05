@@ -1,206 +1,212 @@
 # This compose file is for local development only.
-# It has nothing to do with production.
+# It has nothing to do with production, but it's intended to resemble production as much as possible.
 # Safe to ignore its changes in Github workflows.
 
 name: fd
 
 services:
-  traefik:
-    image: traefik:v3.6.13
-    container_name: traefik
-    restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
+    traefik:
+        image: traefik:v3.6.13
+        container_name: traefik
+        restart: unless-stopped
+        security_opt:
+            - no-new-privileges:true
 
-    depends_on:
-      app:
-        condition: service_healthy
+        depends_on:
+            app:
+                condition: service_healthy
 
-    ports:
-      - "80:80"
-      - "443:443"
-      - "8080:8080"
+        ports:
+            - "80:80"
+            - "443:443"
+            - "8080:8080"
 
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - ./certs:/certs:ro
-      - ./dynamic:/dynamic:ro
+        volumes:
+            - /var/run/docker.sock:/var/run/docker.sock:ro
+            - ./certs:/certs:ro
+            - ./dynamic:/dynamic:ro
 
-    command:
-      # EntryPoints
-      - "--entrypoints.web.address=:80"
-      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
-      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
-      - "--entrypoints.websecure.address=:443"
-      - "--entrypoints.websecure.http.tls=true"
+        command:
+            # EntryPoints
+            - "--entrypoints.web.address=:80"
+            - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+            - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+            - "--entrypoints.websecure.address=:443"
+            - "--entrypoints.websecure.http.tls=true"
 
-      # Providers 
-      - "--providers.docker=true"
-      - "--providers.docker.exposedbydefault=false"
-      - "--providers.file.directory=/dynamic"
+            # Providers
+            - "--providers.docker=true"
+            - "--providers.docker.exposedbydefault=false"
+            - "--providers.file.directory=/dynamic"
 
-      # API & Dashboard 
-      - "--api.dashboard=true"
-      - "--api.insecure=false"
+            # API & Dashboard
+            - "--api.dashboard=true"
+            - "--api.insecure=false"
 
-    labels:
-      # Enable self‑routing
-      - "traefik.enable=true"
+        labels:
+            # Enable self‑routing
+            - "traefik.enable=true"
 
-      # Dashboard router
-      - "traefik.http.routers.dashboard.rule=Host(`dash.${DOMAIN}`)"
-      - "traefik.http.routers.dashboard.entrypoints=websecure"
-      - "traefik.http.routers.dashboard.service=api@internal"
-      - "traefik.http.routers.dashboard.tls=true"
+            # Dashboard router
+            - "traefik.http.routers.dashboard.rule=Host(`dash.${DOMAIN}`)"
+            - "traefik.http.routers.dashboard.entrypoints=websecure"
+            - "traefik.http.routers.dashboard.service=api@internal"
+            - "traefik.http.routers.dashboard.tls=true"
 
-  redis:
-    restart: always
-    image: redis:8.0.3
-    container_name: redis
-    ports:
-      - "127.0.0.1:${REDIS_PORT:-6379}:${REDIS_PORT:-6379}"
-    command: redis-server --requirepass $REDIS_PASSWORD
-    environment:
-      - REDISCLI_AUTH=$REDIS_PASSWORD
-    healthcheck:
-      test: [ "CMD-SHELL", "redis-cli PING | grep PONG || (redis-cli PING && exit 1)" ]
-      interval: 5s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    volumes:
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
-      - redis_data:/data
+    redis:
+        restart: always
+        image: redis:8.0.3
+        container_name: redis
+        ports:
+            - "127.0.0.1:${REDIS_PORT:-6379}:${REDIS_PORT:-6379}"
+        command: redis-server --requirepass $REDIS_PASSWORD
+        environment:
+            - REDISCLI_AUTH=$REDIS_PASSWORD
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    "redis-cli PING | grep PONG || (redis-cli PING && exit 1)",
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+        volumes:
+            - /etc/timezone:/etc/timezone:ro
+            - /etc/localtime:/etc/localtime:ro
+            - redis_data:/data
 
-  postgres:
-    restart: always
-    image: postgres:16.3
-    container_name: postgres
-    ports:
-      - "127.0.0.1:${DB_PORT:-5432}:${DB_PORT:-5432}"
-    environment:
-      - POSTGRES_DB=$DB_DATABASE
-      - POSTGRES_USER=$DB_USERNAME
-      - POSTGRES_PASSWORD=$DB_PASSWORD
-    healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}" ]
-      interval: 5s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    volumes:
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
-      - postgres_data:/var/lib/postgresql/data
+    postgres:
+        restart: always
+        image: postgres:16.3
+        container_name: postgres
+        ports:
+            - "127.0.0.1:${DB_PORT:-5432}:${DB_PORT:-5432}"
+        environment:
+            - POSTGRES_DB=$DB_DATABASE
+            - POSTGRES_USER=$DB_USERNAME
+            - POSTGRES_PASSWORD=$DB_PASSWORD
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}",
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+        volumes:
+            - /etc/timezone:/etc/timezone:ro
+            - /etc/localtime:/etc/localtime:ro
+            - postgres_data:/var/lib/postgresql/data
 
-  app:
-    image: cosmtrek/air
-    container_name: app
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.app.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.app.entrypoints=websecure"
-      - "traefik.http.routers.app.tls=true"
-      - "traefik.http.services.app.loadbalancer.server.port=${PORT}"
+    app:
+        image: cosmtrek/air
+        container_name: app
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.app.rule=Host(`${DOMAIN}`)"
+            - "traefik.http.routers.app.entrypoints=websecure"
+            - "traefik.http.routers.app.tls=true"
+            - "traefik.http.services.app.loadbalancer.server.port=${PORT}"
 
-    working_dir: /src
-    env_file: .env
-    environment:
-      # Use Go version specified in the go.mod, not the local one
-      - GOTOOLCHAIN=auto
+        working_dir: /src
+        env_file: .env
+        environment:
+            # Use Go version specified in the go.mod, not the local one
+            - GOTOOLCHAIN=auto
 
-      # Tell Go where to look for cached files inside the container
-      - GOCACHE=/root/.cache/go-build
-      - GOMODCACHE=/go/pkg/mod
-      
-    volumes:
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
-      - ./bin:/src/bin
-      - ./cmd:/src/cmd:ro
-      - ./internal:/src/internal:ro
-      - ./web:/src/web:ro
-      - ./go.mod:/src/go.mod:ro
-      - ./go.sum:/src/go.sum:ro
-      - ./Makefile:/src/Makefile:ro
-      - ./.air.toml:/src/.air.toml:ro
+            # Tell Go where to look for cached files inside the container
+            - GOCACHE=/root/.cache/go-build
+            - GOMODCACHE=/go/pkg/mod
 
-      # Store compiled binaries/objects natively on the Linux host
-      - go_build_cache:/root/.cache/go-build
+        volumes:
+            - /etc/timezone:/etc/timezone:ro
+            - /etc/localtime:/etc/localtime:ro
+            - ./bin:/src/bin
+            - ./cmd:/src/cmd:ro
+            - ./internal:/src/internal:ro
+            - ./web:/src/web:ro
+            - ./go.mod:/src/go.mod:ro
+            - ./go.sum:/src/go.sum:ro
+            - ./Makefile:/src/Makefile:ro
+            - ./.air.toml:/src/.air.toml:ro
 
-      # Store downloaded third-party libraries natively on your Linux host
-      - go_mod_cache:/go/pkg/mod
+            # Store compiled binaries/objects natively on the Linux host
+            - go_build_cache:/root/.cache/go-build
 
+            # Store downloaded third-party libraries natively on your Linux host
+            - go_mod_cache:/go/pkg/mod
 
-    healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:${PORT}/healthcheck" ]
-      interval: 5s
-      timeout: 5s
-      retries: 3
-      start_period: 2m
-    
-    deploy:
-      resources:
-        limits:
-          cpus: '2'
-          memory: 2G
+        healthcheck:
+            test: ["CMD", "curl", "-f", "http://localhost:${PORT}/healthcheck"]
+            interval: 5s
+            timeout: 5s
+            retries: 3
+            start_period: 2m
 
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
+        deploy:
+            resources:
+                limits:
+                    cpus: "2"
+                    memory: 2G
 
-  worker:
-    container_name: worker
-    build:
-      context: .
-      args:
-        TARGET: worker
+        depends_on:
+            postgres:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
 
-    env_file: .env
-    environment:
-      - TARGET=worker
+    worker:
+        container_name: worker
+        build:
+            context: .
+            args:
+                TARGET: worker
 
-    volumes:
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
+        env_file: .env
+        environment:
+            - TARGET=worker
 
-    depends_on:
-      postgres:
-        condition: service_healthy
+        volumes:
+            - /etc/timezone:/etc/timezone:ro
+            - /etc/localtime:/etc/localtime:ro
 
-    profiles:
-      - worker
+        depends_on:
+            postgres:
+                condition: service_healthy
 
-  backup:
-    container_name: backup
-    build:
-      context: .
-      args:
-        TARGET: backup
+        profiles:
+            - worker
 
-    env_file: .env
-    environment:
-      - TARGET=backup
+    backup:
+        container_name: backup
+        build:
+            context: .
+            args:
+                TARGET: backup
 
-    volumes:
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
+        env_file: .env
+        environment:
+            - TARGET=backup
 
-    depends_on:
-      postgres:
-        condition: service_healthy
+        volumes:
+            - /etc/timezone:/etc/timezone:ro
+            - /etc/localtime:/etc/localtime:ro
 
-    profiles:
-      - backup
+        depends_on:
+            postgres:
+                condition: service_healthy
 
+        profiles:
+            - backup
 
 volumes:
-  redis_data:
-  postgres_data:
+    redis_data:
+    postgres_data:
 
-  # Local persistent cache for Go builds
-  go_build_cache:
-  go_mod_cache:
+    # Local persistent cache for Go builds
+    go_build_cache:
+    go_mod_cache:
