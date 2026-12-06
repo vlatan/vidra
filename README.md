@@ -5,6 +5,11 @@ Live: [https://factualdocs.com](https://factualdocs.com)
 
 Web app made using Golang, HTML, CSS, JavaScript, PostgreSQL and Redis. It's basically a video library automatically fetching and postng videos from predetermined sources (YouTube playlists), utilizing the [YouTube API](https://developers.google.com/youtube/v3/docs).
 
+Screenshot
+----------
+
+![factualdocs.com homepage showing grid of documenataries](screenshot.png)
+
 Features
 --------
 
@@ -24,11 +29,6 @@ The worker validates the videos against multiple criteria such as:
 Once the video satisfies all of this criteria it is validated and whitelisted to be automatically posted.
 
 Users can login via Google, Github and LinkedIn. The app doesn't store passwords so naturally it makes use of their OAuth 2.0 protocol for authorization..
-
-Screenshot
-----------
-
-![factualdocs.com homepage showing grid of documenataries](screenshot.png)
 
 Configuration
 -------------
