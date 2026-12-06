@@ -25,8 +25,13 @@ Once the video satisfies all of this criteria it is validated and whitelisted to
 
 Users can login via Google, Github and LinkedIn. The app doesn't store passwords so naturally it makes use of their OAuth 2.0 protocol for authorization..
 
+Screenshot
+----------
+
+![factualdocs.com homepage showing grid of documenataries](screenshot.png)
+
 Configuration
----------------
+-------------
 
 Requires [Docker](https://docs.docker.com/engine/install/) with the Compose plugin.
 
@@ -105,6 +110,7 @@ Running in production
 
 Each service (app, worker, backup) has its own published image, tagged with the release version: [packages](https://github.com/vlatan?tab=packages&repo_name=vidra).
 
-## License
+License
+-------
 
 [![License: GNU GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg?label=License)](/LICENSE "License: GNU GPLv3")
