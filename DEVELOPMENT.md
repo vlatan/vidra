@@ -3,8 +3,8 @@ Development
 
 Useful development information.
 
-Docker compose commands and shortcuts
--------------------------------------
+Docker
+------
 
 Aliases in `~/.bash_aliases` to build, run and stop the services in the compose file.
 
@@ -66,8 +66,8 @@ go test -race -coverprofile=cover.out ./internal/integrations/gemini &&
 go tool cover -html=cover.out -o cover.html
 ```
 
-Dumping/Restorng the DB
------------------------
+Dumping/Restorng DB
+-------------------
 
 Run `export HISTCONTROL=ignorespace` so you're able to hide bash commands from the history if they start with empty space. This is probably already set on your system in the `~/.bashrc` file, but to be sure run it, there's no harm.
 
@@ -111,8 +111,8 @@ Restore the database if the dump is NOT plain SQL.
 docker compose exec -T <service_name> pg_restore -U <user> -d <db_name> --clean --no-owner < db.dump
 ```
 
-Golang migration commands
--------------------------
+Golang migration
+----------------
 
 Here's a little [PostgreSQL golang-migrate tutorial](https://github.com/golang-migrate/migrate/blob/master/database/postgres/TUTORIAL.md).
 
