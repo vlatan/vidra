@@ -88,6 +88,12 @@ func (s *Service) GenerateContent(
 
 	for i, model := range s.models {
 
+		// Skip the model if daily quota exausted unless the last model.
+		// Only if last model we make the call and propagate the error upstream.
+		if i < len(s.models)-1 && model.limiter.Exhausted(ctx) {
+			continue
+		}
+
 		result, err = retry.Do(ctx, retryConfig,
 			func() (*genai.GenerateContentResponse, error) {
 				return s.generateContent(ctx, &model, contents, genaiConfig)
