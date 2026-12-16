@@ -84,6 +84,7 @@ func (s *Service) GenerateContent(
 	retryConfig *retry.Config) (*Response, error) {
 
 	var err error
+	var noCandidates bool
 	var result *genai.GenerateContentResponse
 
 	for i, model := range s.models {
@@ -94,20 +95,19 @@ func (s *Service) GenerateContent(
 			continue
 		}
 
-		result, err = retry.Do(ctx, retryConfig,
+		result, err = retry.Do(
+			ctx, retryConfig,
 			func() (*genai.GenerateContentResponse, error) {
 				return s.generateContent(ctx, &model, contents, genaiConfig)
 			},
-			// Exit without retries if no candidates returned or RPD limit reached
 			func(err error) bool {
-				_, noCandidates := errors.AsType[*NoCandidatesError](err)
+				_, noCandidates = errors.AsType[*NoCandidatesError](err)
 				_, dailyLimit := errors.AsType[*DailyLimitError](err)
 				return noCandidates || dailyLimit
 			},
 		)
 
 		// Break out from the loop if it's no candidates error
-		_, noCandidates := errors.AsType[*NoCandidatesError](err)
 		if noCandidates {
 			break
 		}
