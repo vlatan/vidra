@@ -10,11 +10,6 @@ import (
 	"github.com/vlatan/vidra/internal/drivers/rdb"
 )
 
-const (
-	rpd = ":rpd:"
-	rpm = ":rpm:"
-)
-
 type DailyLimitError struct {
 	msg string
 }
@@ -58,17 +53,16 @@ func (gl *GeminiLimiter) ConsumeQuota(ctx context.Context) error {
 	nextMidnight := time.Date(now.Year(), now.Month(), now.Day()+1, 0, 0, 0, 0, gl.loc)
 	ttlDaily := time.Until(nextMidnight)
 
-	// Redis Keys
-	dailyKey := gl.name + rpd + now.Format("2006-01-02")
-	minuteKey := gl.name + rpm + now.Format("2006-01-02-15-04")
+	// Redis keys
+	rpdKey, rpmKey := gl.rpdKey(), gl.rpmKey()
 
 	// Atomic check using a Pipeline
 	pipe := gl.rdb.Client.Pipeline()
-	dailyIncr := pipe.Incr(ctx, dailyKey)
-	pipe.Expire(ctx, dailyKey, ttlDaily)
+	dailyIncr := pipe.Incr(ctx, rpdKey)
+	pipe.Expire(ctx, rpdKey, ttlDaily)
 
-	minuteIncr := pipe.Incr(ctx, minuteKey)
-	pipe.Expire(ctx, minuteKey, 65*time.Second) // slightly over a minute
+	minuteIncr := pipe.Incr(ctx, rpmKey)
+	pipe.Expire(ctx, rpmKey, 65*time.Second) // slightly over a minute
 
 	_, err := pipe.Exec(ctx)
 	if err != nil {
@@ -94,12 +88,20 @@ func (gl *GeminiLimiter) ConsumeQuota(ctx context.Context) error {
 
 // Exhausted returns true if the daily limit has already been hit.
 func (gl *GeminiLimiter) Exhausted(ctx context.Context) bool {
-	now := time.Now().In(gl.loc)
-	dailyKey := rpd + now.Format("2006-01-02")
-	val, err := gl.rdb.Client.Get(ctx, dailyKey).Int64()
+	val, err := gl.rdb.Client.Get(ctx, gl.rpdKey()).Int64()
 	if err != nil {
 		return false
 	}
 
 	return val >= gl.quota.rpd
+}
+
+func (gl *GeminiLimiter) rpdKey() string {
+	now := time.Now().In(gl.loc)
+	return gl.name + ":rpd:" + now.Format("2006-01-02")
+}
+
+func (gl *GeminiLimiter) rpmKey() string {
+	now := time.Now().In(gl.loc)
+	return gl.name + ":rpm:" + now.Format("2006-01-02-15-04")
 }
