@@ -46,8 +46,8 @@ func (w *Worker) Log() {
 		stats = append(stats, stat{"Deleted videos in DB", len(w.stats.DeletedDbVideos)})
 		stats = append(stats, stat{"Deleted videos ids", w.stats.DeletedDbVideos})
 
-		if len(w.stats.DeletedDbVideos) >= deleteLimit {
-			stats = append(stats, stat{"MAX DELETE LIMIT REACHED", deleteLimit})
+		if len(w.stats.DeletedDbVideos) >= w.deleteLimit {
+			stats = append(stats, stat{"MAX DELETE LIMIT REACHED", w.deleteLimit})
 		}
 	}
 

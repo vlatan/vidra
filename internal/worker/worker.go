@@ -37,6 +37,7 @@ type taxer interface {
 
 type Worker struct {
 	id                string
+	deleteLimit       int
 	post              poster
 	taxonomy          taxer
 	youtube           *yt.Service
@@ -111,11 +112,12 @@ func New(ctx context.Context, cfg *config.Config) (*Worker, error) {
 	}
 
 	w := &Worker{
-		id:       uuid.New().String(),
-		post:     postRepo,
-		taxonomy: taxRepo,
-		youtube:  yt,
-		gemini:   gemini,
+		id:          uuid.New().String(),
+		deleteLimit: cfg.WorkerDeleteLimit,
+		post:        postRepo,
+		taxonomy:    taxRepo,
+		youtube:     yt,
+		gemini:      gemini,
 		ytRetryConfig: &retry.Config{
 			MaxRetries: 3,
 			MaxJitter:  time.Second,

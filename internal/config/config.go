@@ -101,8 +101,9 @@ type Config struct {
 	DBPassword string `env:"DB_PASSWORD"`
 	DBMaxConns int32  `env:"DB_MAX_CONNS" envDefault:"4"`
 
-	// Worker expected runtime
+	// Worker config
 	WorkerExpectedRuntime time.Duration `env:"WORKER_EXPECTED_RUNTIME" envDefault:"1h"`
+	WorkerDeleteLimit     int           `env:"WORKER_DELETE_LIMIT" envDefault:"5"`
 }
 
 // New creates new config object

@@ -224,7 +224,7 @@ func (w *Worker) deleteVideos(
 		}
 
 		// Do not remove any more videos from DB if delete limit was reached
-		if len(w.stats.DeletedDbVideos) >= deleteLimit {
+		if len(w.stats.DeletedDbVideos) >= w.deleteLimit {
 			continue
 		}
 

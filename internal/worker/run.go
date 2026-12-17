@@ -14,9 +14,6 @@ import (
 	"google.golang.org/api/youtube/v3"
 )
 
-// Maximum videos to delete per run
-const deleteLimit = 5
-
 // Run starts the worker
 func (w *Worker) Run(parentCtx context.Context) error {
 
