@@ -348,11 +348,5 @@ func (s *Service) SourcePostsAPI(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if len(posts.Items) == 0 {
-		slog.WarnContext(r.Context(), "no source posts found in DB")
-		s.tmpl.JSONError(w, r, http.StatusNotFound)
-		return
-	}
-
 	s.tmpl.WriteJSON(w, r, posts)
 }
