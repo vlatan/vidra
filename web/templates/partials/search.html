@@ -37,7 +37,8 @@
         {{- end -}}
     </div>
 </div>
-{{- template "content.html" . }}{{ end -}}
+{{- template "content.html" . -}}
+{{- end -}}
 
 {{- define "extra_scripts" -}}
 {{- if and .Posts.TotalNum (gt .Posts.TotalNum .Config.PostsPerPage) -}}
