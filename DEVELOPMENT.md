@@ -10,7 +10,7 @@ Aliases in `~/.bash_aliases` to build, run and stop the services in the compose 
 
 ```bash
 alias dcup='docker compose up --build --detach --remove-orphans'
-alias down='docker compose down --remove-orphans && docker system prune --force'
+alias dcdown='docker compose down --remove-orphans && docker system prune --force'
 ```
 
 ### Access Redis
