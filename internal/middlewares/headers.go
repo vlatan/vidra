@@ -2,6 +2,7 @@ package middlewares
 
 import (
 	"net/http"
+	"strings"
 
 	"github.com/vlatan/vidra/internal/ctxd"
 	"github.com/vlatan/vidra/internal/utils/pathx"
@@ -22,6 +23,11 @@ func (s *Service) StandardHeaders(next http.Handler) http.Handler {
 
 		// HSTS (HTTPS only)
 		w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload")
+
+		// Don't index api responses
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		}
 
 		next.ServeHTTP(w, r)
 	})
