@@ -61,11 +61,6 @@ func (s *Service) Search(w http.ResponseWriter, r *http.Request) {
 		s.tmpl.HTMLError(w, r, http.StatusInternalServerError)
 		return
 	}
-	if len(posts.Items) == 0 {
-		slog.WarnContext(r.Context(), "no posts found in DB")
-		s.tmpl.HTMLError(w, r, http.StatusNotFound)
-		return
-	}
 
 	// Get the base data
 	base := s.tmpl.Base(w, r)
