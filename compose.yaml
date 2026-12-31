@@ -73,7 +73,6 @@ services:
             retries: 3
             start_period: 10s
         volumes:
-            - /etc/timezone:/etc/timezone:ro
             - /etc/localtime:/etc/localtime:ro
             - redis_data:/data
 
@@ -98,7 +97,6 @@ services:
             retries: 3
             start_period: 10s
         volumes:
-            - /etc/timezone:/etc/timezone:ro
             - /etc/localtime:/etc/localtime:ro
             - postgres_data:/var/lib/postgresql/data
 
@@ -138,7 +136,6 @@ services:
             - GOMODCACHE=/go/pkg/mod
 
         volumes:
-            - /etc/timezone:/etc/timezone:ro
             - /etc/localtime:/etc/localtime:ro
             - ./bin:/src/bin
             - ./cmd:/src/cmd:ro
@@ -185,7 +182,6 @@ services:
 
         env_file: .env
         volumes:
-            - /etc/timezone:/etc/timezone:ro
             - /etc/localtime:/etc/localtime:ro
 
         depends_on:
@@ -206,7 +202,6 @@ services:
 
         env_file: .env
         volumes:
-            - /etc/timezone:/etc/timezone:ro
             - /etc/localtime:/etc/localtime:ro
 
         depends_on:
